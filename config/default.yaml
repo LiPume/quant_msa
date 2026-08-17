@@ -1,0 +1,74 @@
+project:
+  benchmark: "000300.SH"
+  universe: "CSI300"
+  rebalance_frequency: "WEEKLY"
+  target_count: 30
+  first_round_target_count: 50
+
+style_pools:
+  source_mode: "rolling"  # Codex should support both rolling and frozen_legacy
+  pool_size: 50
+  refresh:
+    quality: "QUARTERLY"
+    value: "MONTHLY"
+    dividend: "MONTHLY"
+    momentum: "WEEKLY"
+    low_volatility: "MONTHLY"
+
+regime:
+  volatility_window: 20
+  volume_short_window: 5
+  volume_long_window: 20
+  rsi_window: 14
+  normalization: "rolling_zscore"
+  normalization_window: 252
+  classification: "historical_quantiles"
+  weights:
+    volatility: 0.40
+    volume: 0.30
+    rsi: 0.30
+
+routing:
+  defensive:
+    low_volatility: 0.30
+    dividend: 0.40
+    value: 0.30
+  neutral:
+    quality: 0.50
+    low_volatility: 0.30
+    value: 0.20
+  offensive:
+    momentum: 0.45
+    quality: 0.55
+
+msa:
+  transition_observation_window: 5
+  weights:
+    transition:
+      si: 0.20
+      eai: 0.30
+      stai: 0.50
+    stable_extreme:
+      si: 0.20
+      eai: 0.60
+      stai: 0.20
+    default:
+      si: 0.40
+      eai: 0.30
+      stai: 0.30
+
+portfolio:
+  weighting: "equal"
+  cash_buffer: 0.02
+  board_lot: 100
+  max_single_weight: 0.05
+
+costs:
+  commission_rate: 0.0002
+  slippage_rate: 0.005
+  max_daily_volume_ratio: 0.25
+
+safety:
+  live_trading_enabled: false
+  simulation_trading_enabled: false
+  require_explicit_execution_flag: true
