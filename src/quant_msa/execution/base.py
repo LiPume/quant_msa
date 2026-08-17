@@ -1,6 +1,8 @@
 """Execution interface. Research code must not depend on SuperMind directly."""
 from __future__ import annotations
+
 from abc import ABC, abstractmethod
+
 from quant_msa.models import TargetPosition
 
 
